@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Time Counter</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+    font-family:Arial;
+}
+
+.timer-box{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    text-align:center;
+    width:350px;
+}
+
+h1{
+    color:#0984e3;
+    margin-bottom:20px;
+}
+
+#time{
+    font-size:60px;
+    font-weight:bold;
+    color:#2d3436;
+    margin:25px 0;
+}
+
+.btn{
+    border:none;
+    padding:14px 22px;
+    margin:8px;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:12px;
+    cursor:pointer;
+    color:white;
+    transition:0.2s;
+}
+
+.start{
+    background:#00b894;
+}
+
+.stop{
+    background:#d63031;
+}
+
+.reset{
+    background:#0984e3;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    opacity:0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="timer-box">
+
+<h1>Time Counter</h1>
+
+<div id="time">00:00</div>
+
+<button class="btn start" onclick="startTimer()">Start</button>
+
+<button class="btn stop" onclick="stopTimer()">Stop</button>
+
+<button class="btn reset" onclick="resetTimer()">Reset</button>
+
+</div>
+
+<script>
+
+let seconds = 0;
+let timer = null;
+
+function updateDisplay(){
+
+    let mins = Math.floor(seconds / 60);
+    let secs = seconds % 60;
+
+    mins = mins < 10 ? "0" + mins : mins;
+    secs = secs < 10 ? "0" + secs : secs;
+
+    document.getElementById("time").innerHTML =
+    mins + ":" + secs;
+}
+
+function startTimer(){
+
+    if(timer === null){
+
+        timer = setInterval(function(){
+
+            seconds++;
+            updateDisplay();
+
+        },1000);
+    }
+}
+
+function stopTimer(){
+
+    clearInterval(timer);
+    timer = null;
+}
+
+function resetTimer(){
+
+    stopTimer();
+    seconds = 0;
+    updateDisplay();
+}
+
+</script>
+
+</body>
+</html>
